@@ -24,6 +24,30 @@
           "value": "路径内部多项式的零点会影响端点值能够确定哪些内部值。这一判据仅用路径长度的整除性和奇偶性，就能判断这些奇异参数何时给出二重特征值。\n\n路径递推的正弦公式使得每条奇异路径都在两个端点值之间施加一个带符号的关系。通过计算独立端点方程的个数，可得到恰有一条或三条奇异路径时，以及两条奇异路径符号不同时的维数结论。若两条奇异路径的符号相同，递推多项式的恒等式便将剩余的维数判定化为关于第三条路径的两个相邻递推多项式的条件，进而得到所述整除与符号条件。"
         }
       },
+      "review": {
+        "boundary_cases": "The reduced denominator is at least two, so $t$ is strictly between $-2$ and $2$. A single singular path can only give multiplicity at most one. Length two is included. The theorem permits identical lengths and either parity.",
+        "correspondence": {
+          "conclusion": "The multiplicity is two exactly if all three paths are in $I$ with equal signs, or exactly two paths $i,j$ are in $I$, they have a common sign $\\sigma$, and the remaining length $c$ obeys $d\\mid(c-1)$ and $(-1)^{k(c-1)/d}=e\\sigma$. At other singular parameters the multiplicity is at most one. All eigenvalues have multiplicity at most two. If all three paths are singular and their signs are not all equal, the multiplicity is one. If exactly two are singular and their signs differ, the multiplicity is zero. If exactly two are singular with equal signs and the two arithmetic conditions do not both hold, the multiplicity is one.",
+          "correspondence": "The angular hypotheses imply d≥2 and ensure at least one singular index through the divisibility characterization at note.tex lines 638–644. Distinct indices i,j,m exhaust Fin 3 in the two-path branch, and both the path signs and the shifted sign use exact natural quotients under the corresponding divisibilities. The criterion, the remaining upper bound, and the separate uniform bound reproduce lines 654–670. The three additional exact zero or one cases match the terminal-equation proof at lines 691–731. For example (2,3,6) with k=1,d=2 and e=1 activates the doubling clause, and (2,3,4) at the same angle activates the opposite-sign zero clause. The fields and main-result role accurately describe the singular criterion.",
+          "definitions": "A simple theta graph $\\Theta_{a,b,c}$ consists of three internally disjoint paths of edge lengths $a,b,c$ with the same two terminals, with precisely the edges along those paths. For adjacency matrix $A$ and diagonal degree matrix $D$, $M_e=D-eA$, with $L=M_1$ and $Q=M_{-1}$. Multiplicity is algebraic eigenvalue multiplicity and $\\operatorname{mm}_X$ is the maximum of it over the spectrum of $X$. The continuants are polynomials with $p_{-1}=0$, $p_0=1$, $p_{j+1}(t)=t p_j(t)-p_{j-1}(t)$ for $j\\ge0$. Path $i$ is singular at $t=e(2-\\lambda)$ when $p_{\\ell_i-1}(t)=0$. For reduced $t=2\\cos(\\pi k/d)$, let $I=\\{i:d\\mid\\ell_i\\}$ and let $\\sigma_i=(-1)^{k\\ell_i/d}$ for $i\\in I$.",
+          "hypotheses": "Every $\\ell_i\\ge2$. For the arithmetic test, $1\\le k<d$ and $\\gcd(k,d)=1$, and $I$ is nonempty. The uniform bound has no singularity premise.",
+          "reviewer": "site-review-JdbAhTatWTkwJwF-LZBuUkxwIWRtseM4rGrQAB6LQxk",
+          "scope": "Original curated target direct-0173c8cdf031ed4aeee436c9 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "The graph $\\Theta_{a,b,c}$ consists of three paths of edge lengths $a,b,c$ with the same two terminals and disjoint interiors. Its edges are exactly the edges of those paths. For a graph $G$ with adjacency matrix $A$ and diagonal degree matrix $D$, put $M_e=D-eA$ for $e\\in\\{1,-1\\}$. Thus $L=M_1$ is its Laplacian and $Q=M_{-1}$ its signless Laplacian. Multiplicity means algebraic multiplicity, the order of a real root of $\\det(zI-X)$ for the matrix $X$, extended by zero at real numbers outside the spectrum. Define real polynomials by $p_{-1}(t)=0$, $p_0(t)=1$, and $p_{j+1}(t)=t p_j(t)-p_{j-1}(t)$ for $j\\ge0$.\n\nLet the three integer edge lengths $\\ell_1,\\ell_2,\\ell_3$ be at least two. For each $e\\in\\{1,-1\\}$ the multiplicity for $M_e$ at every real value is at most two. Now take integers $1\\le k<d$ with $\\gcd(k,d)=1$ and put $t=2\\cos(\\pi k/d)$. Let $I=\\{i:d\\mid\\ell_i\\}$ be the set of singular path indices at this angle. Assume $I$ is nonempty and set $\\sigma_i=(-1)^{k\\ell_i/d}$ for $i\\in I$.\n\nThe multiplicity of $\\lambda=2-et$ is two exactly in either of the following cases.\n\n- $I$ contains all three indices and their signs $\\sigma_i$ all agree.\n- $I=\\{i,j\\}$ and $\\sigma_i=\\sigma_j=\\sigma$. If $m$ is the remaining path index, then $d\\mid(\\ell_m-1)$ and $(-1)^{k(\\ell_m-1)/d}=e\\sigma$. The exponent in the second test is evaluated when the divisibility in the first test holds.\n\nIn every other case with $I\\ne\\varnothing$ the multiplicity is at most one. It is one if all three paths are singular and the signs are not all equal. For exactly two singular paths it is zero when their signs differ, and one when the signs agree but the two tests on the remaining length fail to hold together."
+        },
+        "dependencies": "Continuant trigonometric formula and invariant, initial-value recurrence along each path, terminal row equations and equality of algebraic and geometric multiplicities.",
+        "domains": "The three path indices are a three-element set. Each path length and $k,d$ are natural numbers. The signs $e,\\sigma_i$ are real numbers in $\\{1,-1\\}$ where defined, and $t,\\lambda$ are real.",
+        "evidence": {
+          "audit_sha256": "03cdc1eb6175f4e642e2891db0c8f26bbba803901977fbd12a6fb3ebacf46755",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9ba31c1f7994c030086fce65b1b68056ec9cb36f768bf36fea815c782815713a"
+        },
+        "nonvacuity": "Section 9 gives the repeated Laplacian eigenvalue $2$ in $\\Theta_{2,3,6}$. Its reduced parameter is $k=1,d=2$, with both even paths singular and of common sign $-1$. The supplied arithmetic census includes lengths $(2,3,4)$, $(2,4,6)$ and $(2,5,6)$. With $(k,d)=(1,2)$ these realize two different signs, three nonidentical signs, and two equal signs with the arithmetic condition failing for $L$, respectively.",
+        "preparer": "site-publication-5414ccef82a65ade2733a90bab24a5ef757c3e04",
+        "reviewer": "site-review-JdbAhTatWTkwJwF-LZBuUkxwIWRtseM4rGrQAB6LQxk",
+        "source_sha256": "4c134af1fcad9993a26412fe70d6315846791b3090377f7002133e2b3a9f5aa4",
+        "target_digest": "89c11f0e9d0107ea881be1cb0621a973035dba844134f8ac3f845ece6f343fc5"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "5414ccef82a65ade2733a90bab24a5ef757c3e04",
         "sha256": "4c134af1fcad9993a26412fe70d6315846791b3090377f7002133e2b3a9f5aa4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "89c11f0e9d0107ea881be1cb0621a973035dba844134f8ac3f845ece6f343fc5"
     }
   }
